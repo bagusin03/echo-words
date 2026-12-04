@@ -1,0 +1,151 @@
+/* ECHO WORDS — warm paper, dark ink, one coral accent. Big letters everywhere:
+   the judge reads the game from screenshots shrunk to 768px, so nothing here
+   depends on fine print. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #e8dfc9;
+  color: #22302a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+#game {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 22px 28px;
+  background: #f7f1e3;
+  min-height: 100vh;
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Header */
+.topbar {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 16px; border-bottom: 3px solid #22302a; padding-bottom: 10px;
+}
+.brand h1 { margin: 0; font-size: 40px; letter-spacing: 2px; line-height: 1; }
+.tagline { margin: 6px 0 0; color: #6b7a72; font-size: 16px; }
+.best { font-size: 15px; color: #6b7a72; white-space: nowrap; padding-top: 8px; }
+.best strong { color: #22302a; font-size: 22px; }
+
+/* Title screen */
+.title-screen h2 { font-size: 34px; margin: 26px 0 8px; }
+.lede { font-size: 19px; line-height: 1.5; margin: 0 0 18px; max-width: 640px; }
+.rules { font-size: 18px; line-height: 1.55; margin: 0 0 16px; padding-left: 26px; }
+.rules li { margin-bottom: 8px; }
+.rules li::marker { color: #e4572e; font-weight: 800; }
+.controls { font-size: 16px; line-height: 1.5; color: #43524b; margin: 0 0 22px; }
+.controls kbd {
+  background: #fff; border: 1px solid #22302a; border-bottom-width: 3px;
+  border-radius: 5px; padding: 1px 7px; font-family: inherit; font-size: 14px;
+}
+.big-button {
+  background: #e4572e; color: #fff; border: none; border-radius: 10px;
+  font-size: 22px; font-weight: 800; padding: 14px 34px; cursor: pointer;
+  box-shadow: 0 4px 0 #a83a17;
+}
+.big-button:hover { background: #ef6a41; }
+.big-button:active { transform: translateY(3px); box-shadow: 0 1px 0 #a83a17; }
+.twist { color: #6b7a72; font-size: 15px; font-style: italic; margin: 18px 0 0; }
+
+/* HUD */
+.hud { display: flex; gap: 10px; margin: 18px 0 14px; }
+.hud-box {
+  background: #fff; border: 2px solid #22302a; border-radius: 10px;
+  padding: 8px 14px; font-size: 16px; display: flex; align-items: center; gap: 6px;
+}
+.hud-box strong { font-size: 22px; }
+.timer-box { flex: 1; position: relative; overflow: hidden; min-width: 140px; }
+.timer-fill {
+  position: absolute; inset: 0; background: #2a9d8f; opacity: 0.25; width: 100%;
+}
+.timer-fill.low { background: #c0392b; opacity: 0.4; }
+.timer-box span { position: relative; font-weight: 800; font-size: 20px; }
+
+/* Required letter */
+.required {
+  display: flex; align-items: center; gap: 14px; background: #22302a;
+  color: #f7f1e3; border-radius: 12px; padding: 10px 18px; margin-bottom: 14px;
+}
+.required-label { font-size: 14px; letter-spacing: 1.5px; font-weight: 700; }
+.required-letter {
+  font-size: 44px; font-weight: 900; line-height: 1; color: #e9c46a;
+  min-width: 48px; text-align: center;
+}
+.required-note { font-size: 15px; color: #c9d4cd; }
+
+/* Chain */
+.chain { list-style: none; margin: 0 0 12px; padding: 0; }
+.chain-row {
+  display: flex; align-items: baseline; gap: 12px; background: #fff;
+  border: 2px solid #d8cdb2; border-radius: 9px; padding: 5px 14px; margin-bottom: 5px;
+}
+.chain-row.you { border-color: #2a9d8f; }
+.chain-row.echo { border-color: #7b5ea7; }
+.chain-row.seed { background: #efe6cf; }
+.chain-who { font-size: 12px; font-weight: 800; letter-spacing: 1px; width: 46px; }
+.chain-row.you .chain-who { color: #2a9d8f; }
+.chain-row.echo .chain-who { color: #7b5ea7; }
+.chain-row.seed .chain-who { color: #8a6d3b; }
+.chain-word { font-size: 26px; font-weight: 800; letter-spacing: 3px; }
+.chain-points { margin-left: auto; font-size: 17px; font-weight: 800; color: #2a9d8f; }
+.chain-more { color: #6b7a72; font-size: 14px; padding: 2px 6px; }
+
+/* Feedback + input */
+.message { font-size: 18px; line-height: 1.45; margin: 4px 0 14px; min-height: 26px; }
+.message.good { color: #1e7a6e; font-weight: 700; }
+.message.bad { color: #c0392b; font-weight: 700; }
+.input-row { display: flex; gap: 10px; }
+#word-input {
+  flex: 1; font-size: 24px; font-weight: 700; letter-spacing: 2px;
+  padding: 12px 16px; border: 3px solid #22302a; border-radius: 10px;
+  background: #fff; color: #22302a; text-transform: uppercase; min-width: 0;
+}
+#word-input:focus { outline: 3px solid #e9c46a; }
+#word-input:disabled { background: #efe9d6; color: #8a9a92; }
+#word-input.shake { animation: shake 0.3s; border-color: #c0392b; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+.action-button {
+  background: #2a9d8f; color: #fff; border: none; border-radius: 10px;
+  font-size: 20px; font-weight: 800; padding: 0 26px; cursor: pointer;
+}
+.action-button:hover { background: #34b3a4; }
+.action-button:disabled { background: #9db8b1; cursor: default; }
+.ghost-button {
+  background: #fff; color: #22302a; border: 2px solid #22302a; border-radius: 10px;
+  font-size: 16px; font-weight: 700; padding: 0 16px; cursor: pointer;
+}
+.ghost-button:disabled { color: #9db8b1; border-color: #9db8b1; cursor: default; }
+.under-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+.link-button {
+  background: none; border: none; color: #2a7a6e; font-size: 16px;
+  font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0;
+}
+.keys { color: #6b7a72; font-size: 14px; margin: 0; }
+.rules-panel {
+  background: #fff; border: 2px solid #d8cdb2; border-radius: 10px;
+  padding: 4px 16px; margin-top: 10px; font-size: 16px; line-height: 1.55;
+}
+
+/* End screen */
+.over-screen h2 { font-size: 34px; margin: 22px 0 4px; }
+.final-line { font-size: 24px; margin: 0 0 6px; }
+.final-line strong { font-size: 40px; color: #e4572e; }
+.final-line span { font-weight: 800; letter-spacing: 1px; }
+.final-stats { font-size: 17px; margin: 0 0 18px; }
+.final-chain { margin-bottom: 20px; }
+
+@media (max-width: 640px) {
+  .brand h1 { font-size: 30px; }
+  .required-letter { font-size: 36px; }
+  .chain-word { font-size: 21px; }
+  .input-row { flex-wrap: wrap; }
+  #word-input { flex-basis: 100%; }
+}

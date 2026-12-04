@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECHO WORDS — the word-chain duel</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="game" data-screen="title">
+  <header class="topbar">
+    <div class="brand">
+      <h1>ECHO WORDS</h1>
+      <p class="tagline">The word-chain duel — you vs ECHO, one letter at a time</p>
+    </div>
+    <div class="best">BEST <strong id="best-value">0</strong></div>
+  </header>
+
+  <!-- Title / how-to-play screen -->
+  <section id="title-screen" class="screen title-screen">
+    <h2>Out-word the echo.</h2>
+    <p class="lede">ECHO opens with a word. You answer with a word that starts with its
+    <strong>last letter</strong> — then ECHO answers you back. Ten turns, one chain,
+    no repeats, no made-up words.</p>
+    <ol class="rules">
+      <li><strong>Chain it.</strong> Every word must start with the last letter of the word before it.</li>
+      <li><strong>Beat the clock.</strong> 25 seconds a turn — run out and ECHO steals it.</li>
+      <li><strong>Score big.</strong> 10 points a letter, rare letters pay extra, long words and hot streaks pay more.</li>
+      <li><strong>Stuck?</strong> One hint a turn shows a word's shape. When ECHO runs out of words, any word plays — free letter!</li>
+    </ol>
+    <p class="controls"><strong>Controls:</strong> type a word, <kbd>Enter</kbd> to play · <kbd>H</kbd> hint ·
+    <kbd>P</kbd> pause · mouse or touch works too. No install, no internet, 2,000+ words built in.</p>
+    <button id="start-button" class="big-button" type="button">Start the duel</button>
+    <p class="twist">The twist: you are not guessing a hidden word — you are duelling a rival
+    that answers every word you play. The chain is the game.</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="play-screen" class="screen play-screen" hidden>
+    <div class="hud">
+      <div class="hud-box score-box">SCORE <strong id="score-value">0</strong></div>
+      <div class="hud-box turn-box"><strong id="turn-value">Turn 1 / 10</strong></div>
+      <div class="hud-box timer-box">
+        <div id="timer-fill" class="timer-fill"></div>
+        <span id="timer-text">25s</span>
+      </div>
+    </div>
+
+    <div class="required">
+      <span class="required-label">NEXT WORD STARTS WITH</span>
+      <span id="required-letter" class="required-letter">?</span>
+      <span id="required-note" class="required-note">your word must start with this letter</span>
+    </div>
+
+    <ol id="chain" class="chain" aria-label="The word chain so far"></ol>
+
+    <p id="message" class="message info" role="status">Press Start to play.</p>
+
+    <div class="input-row">
+      <label class="visually-hidden" for="word-input">Your word</label>
+      <input id="word-input" type="text" autocomplete="off" autocapitalize="off"
+        spellcheck="false" maxlength="12" placeholder="Type a word…" disabled>
+      <button id="play-button" class="action-button" type="button" disabled>Play ▸</button>
+      <button id="hint-button" class="ghost-button" type="button" disabled>Hint</button>
+      <button id="pause-button" class="ghost-button" type="button">Pause</button>
+    </div>
+
+    <div class="under-row">
+      <button id="rules-toggle" class="link-button" type="button">How to play ?</button>
+      <p class="keys">Enter plays · H hint · P pause</p>
+    </div>
+    <div id="rules-panel" class="rules-panel" hidden>
+      <p><strong>Chain it:</strong> each word starts with the last letter of the word before it.
+      <strong>25 seconds</strong> a turn, 10 turns a duel. <strong>Score:</strong> 10 a letter,
+      Q/Z/X +8, J +6, K +5, V/W +3, 6+ letters +10, 7+ letters +25, hot streak +5 a turn.
+      A wrong word costs 3 seconds. No repeats, no words outside the built-in list.</p>
+    </div>
+  </section>
+
+  <!-- End-of-duel screen -->
+  <section id="over-screen" class="screen over-screen" hidden>
+    <h2>Duel over!</h2>
+    <p class="final-line"><strong id="final-score">0</strong> points · <span id="final-title">WORDLING</span></p>
+    <p class="final-stats">Best word: <strong id="final-best">—</strong> · Words you played: <strong id="final-words">0</strong></p>
+    <ol id="final-chain" class="chain final-chain" aria-label="The full word chain"></ol>
+    <button id="again-button" class="big-button" type="button">Play again</button>
+    <p class="twist">Beat your best — ECHO opens with a different word every duel.</p>
+  </section>
+
+  <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
